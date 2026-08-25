@@ -1,5 +1,6 @@
 import { useContext, useRef, useState } from "react";
 import AppContext from "../context/appContext";
+import { getCityName } from "../services/weatherService";
 import geoCoords from "./GeoCords";
 
 function CityInput() {
