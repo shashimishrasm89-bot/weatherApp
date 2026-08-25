@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import AppContext from "../context/appContext";
 import Loader from "./Loader";
 import Temperature from "./Temperature";
@@ -6,17 +6,16 @@ import convertOffsetSecondsToTimezone from "../timezone/convertOffsetSecondsToTi
 
 function Weather() {
 
-   const {timer, setTimer} = useState()
   const {
     app,
     app: {weather, unit},
   } = useContext(AppContext);
-  
+
   if (!weather) {
     return <Loader showText={true} height="40vh" />;
   }
 
-  const {main, dt,timezone,sys} = weather;
+  const {main, dt,timezone} = weather;
    
   const date = new Date(dt * 1000);
   //  console.log(weather,date)
